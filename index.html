@@ -1,45 +1,494 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suprita Shankar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbfbfd;
+  --bg-elevated: #ffffff;
+  --text: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+  --border: #d2d2d7;
+  --border-light: #e8e8ed;
+  --hover: #f5f5f7;
+  --accent: #0071e3;
+}
 
-<div id="home">
-  <h1>{{ site.title }}</h1>
-  <hr />
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-  <ol class="posts">
-    {% for post in paginator.posts %}
-      <li><a href="{{ post.url }}">{{ post.title }}</a> &raquo; <i><span>{{ post.date | date_to_string }}</span></i></li>
-    {% endfor %}
-  </ol>
+html { scroll-behavior: smooth; }
 
-  <!-- Pagination links -->
-  {% if paginator.total_pages > 1 %}
-    <ul class="pagination pagination-sm">
-      {% if paginator.previous_page %}
-        <li><a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&laquo;</a></li>
-      {% else %}
-        <li class="disabled"><span aria-hidden="true">&laquo;</span></li>
-      {% endif %}
+body {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  font-feature-settings: "ss01";
+}
 
-      <li><a href="/">First</a></li>
+.serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+}
 
-      {% for page in (1..paginator.total_pages) %}
-        {% if page == paginator.page %}
-          <li class="active"><a>{{ page }}<span class="sr-only">(current)</span></a></li>
-        {% elsif page == 1 %}
-          <li><a href="/">{{ page }}</a></li>
-        {% else %}
-          <li><a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a></li>
-        {% endif %}
-      {% endfor %}
+/* Nav */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 251, 253, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border-light);
+}
 
-      <li><a href="/page/{{ paginator.total_pages }}/">Last</a></li>
+.nav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 22px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-      {% if paginator.next_page %}
-        <li><a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">&raquo;</a></li>
-      {% else %}
-        <li class="disabled"><span>&raquo;</span></li>
-      {% endif %}
-    </ul>
-  {% endif %}
-</div><!-- end #home -->
+.brand {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  color: var(--text);
+  background: none;
+  border: none;
+  font-family: inherit;
+  padding: 0;
+}
+
+.nav-links { display: flex; gap: 28px; }
+
+.nav-links button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.2s ease;
+  letter-spacing: -0.005em;
+  padding: 6px 0;
+}
+
+.nav-links button:hover { opacity: 1; }
+.nav-links button.active { opacity: 1; font-weight: 500; }
+
+/* Main */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 100px 22px 160px;
+}
+
+.page { animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero */
+.hero h1 {
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.hero h1 .serif {
+  font-size: 60px;
+  letter-spacing: -0.005em;
+}
+
+.hero-tag {
+  font-size: 21px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  max-width: 540px;
+}
+
+/* Sections */
+.section { margin-top: 96px; }
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+}
+
+.section-link {
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: -0.005em;
+  padding: 0;
+}
+
+.section-link:hover { text-decoration: underline; }
+
+/* Entries */
+.entries { display: flex; flex-direction: column; }
+
+.entry {
+  display: block;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border-light);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.entry:hover { transform: translateX(6px); }
+.entry:last-child { border-bottom: none; }
+
+.entry-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  letter-spacing: -0.005em;
+}
+
+.entry-tag {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.entry-title {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.entry-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+.paper-authors {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+/* Page header */
+.page-header { margin-bottom: 56px; }
+.page-header h2 {
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.page-header h2 .serif {
+  font-size: 48px;
+  letter-spacing: 0;
+}
+.page-header p {
+  font-size: 17px;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+/* About */
+.about p {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+
+.about .lead {
+  font-size: 22px;
+  color: var(--text);
+  margin-bottom: 36px;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+
+.contact {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-row {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.contact-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  width: 80px;
+  font-weight: 500;
+}
+
+.contact a {
+  font-size: 15px;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.005em;
+  transition: color 0.2s ease;
+}
+
+.contact a:hover { color: var(--accent); }
+
+footer {
+  border-top: 1px solid var(--border-light);
+  padding: 32px 22px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  letter-spacing: -0.005em;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 38px; }
+  .hero h1 .serif { font-size: 42px; }
+  .hero-tag { font-size: 17px; }
+  .page-header h2 { font-size: 32px; }
+  .page-header h2 .serif { font-size: 35px; }
+  main { padding: 64px 22px 100px; }
+  .section { margin-top: 72px; }
+  .nav-links { gap: 18px; }
+  .about .lead { font-size: 19px; }
+  .about p { font-size: 16px; }
+  .entry-title { font-size: 17px; }
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <button class="brand" data-page="home">Suprita Shankar</button>
+    <div class="nav-links">
+      <button data-page="writing">Writing</button>
+      <button data-page="papers">Papers</button>
+      <button data-page="about">About</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section id="page-home" class="page">
+    <div class="hero">
+      <h1>Hello, I'm Suprita<span class="serif">.</span><br><span class="serif">A few thoughts</span> on machine&nbsp;learning.</h1>
+      <p class="hero-tag">A machine learning engineer working on knowledge systems and language models. I write about papers I'm reading and ideas I'm trying to think through.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Recent Writing</span>
+        <button class="section-link" data-page="writing">View all  →</button>
+      </div>
+      <div class="entries">
+        <a class="entry" data-page="writing">
+          <div class="entry-meta"><span class="entry-tag">Essay</span><span>March 2026</span></div>
+          <div class="entry-title">Why evaluation is the bottleneck for production LLMs</div>
+          <div class="entry-desc">Notes on building auto-graders that survive contact with real user data.</div>
+        </a>
+        <a class="entry" data-page="writing">
+          <div class="entry-meta"><span class="entry-tag">Essay</span><span>February 2026</span></div>
+          <div class="entry-title">Knowledge graphs in the age of LLMs</div>
+          <div class="entry-desc">What pre-LLM ontology work still teaches us about grounding language models in facts.</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Recent Papers</span>
+        <button class="section-link" data-page="papers">View all  →</button>
+      </div>
+      <div class="entries">
+        <a class="entry" data-page="papers">
+          <div class="entry-meta"><span class="entry-tag">Review</span><span>April 2026</span></div>
+          <div class="entry-title">Scaling Test-Time Compute Optimally</div>
+          <div class="paper-authors">Snell et al. — DeepMind, 2024</div>
+          <div class="entry-desc">A clean argument that small models thinking longer can beat large models thinking once.</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="page-writing" class="page hidden">
+    <div class="page-header">
+      <h2><span class="serif">Writing.</span></h2>
+      <p>Essays, notes, and half-formed ideas. Updated when something feels worth writing down.</p>
+    </div>
+    <div class="entries">
+      <a class="entry">
+        <div class="entry-meta"><span class="entry-tag">Essay</span><span>March 2026</span><span>·  12 min read</span></div>
+        <div class="entry-title">Why evaluation is the bottleneck for production LLMs</div>
+        <div class="entry-desc">After a year of shipping LLM features, I've come to think evaluation is the single most underrated lever in production. Here's what I've learned about building graders that don't quietly lie to you.</div>
+      </a>
+      <a class="entry">
+        <div class="entry-meta"><span class="entry-tag">Essay</span><span>February 2026</span><span>·  9 min read</span></div>
+        <div class="entry-title">Knowledge graphs in the age of LLMs</div>
+        <div class="entry-desc">A defense of structured knowledge for people who think LLMs made it obsolete. Spoiler: the embedding doesn't know which is the canonical entity.</div>
+      </a>
+      <a class="entry">
+        <div class="entry-meta"><span class="entry-tag">Notes</span><span>January 2026</span><span>·  6 min read</span></div>
+        <div class="entry-title">A small case for boring infrastructure</div>
+        <div class="entry-desc">Why I keep choosing PySpark and Iceberg over the latest streaming framework, and what I lose by doing it.</div>
+      </a>
+      <a class="entry">
+        <div class="entry-meta"><span class="entry-tag">Notes</span><span>December 2025</span><span>·  5 min read</span></div>
+        <div class="entry-title">Three things I keep getting wrong about training data</div>
+        <div class="entry-desc">A short list of recurring mistakes I make when curating SFT data, written down so I'll stop making them.</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- PAPERS -->
+  <section id="page-papers" class="page hidden">
+    <div class="page-header">
+      <h2>Paper <span class="serif">reviews.</span></h2>
+      <p>Recent papers I've read closely, with notes on what worked, what didn't, and what surprised me.</p>
+    </div>
+    <div class="entries">
+      <a class="entry">
+        <div class="entry-meta"><span class="entry-tag">Review</span><span>April 2026</span></div>
+        <div class="entry-title">Scaling Test-Time Compute Optimally Can Be More Effective Than Scaling Parameters</div>
+        <div class="paper-authors">Snell, Lee, Xu, Kumar — DeepMind, 2024</div>
+        <div class="entry-desc">A clean empirical argument that for a fixed FLOPs budget, smaller models thinking longer often beat larger models thinking once. The compute-optimal framing is genuinely useful.</div>
+      </a>
+      <a class="entry">
+        <div class="entry-meta"><span class="entry-tag">Review</span><span>March 2026</span></div>
+        <div class="entry-title">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</div>
+        <div class="paper-authors">DeepSeek-AI, 2025</div>
+        <div class="entry-desc">Notable not for the result but for what it admits about scaling RL post-training. The cold-start data discussion is the most useful section.</div>
+      </a>
+      <a class="entry">
+        <div class="entry-meta"><span class="entry-tag">Review</span><span>February 2026</span></div>
+        <div class="entry-title">Constitutional AI: Harmlessness from AI Feedback</div>
+        <div class="paper-authors">Bai et al. — Anthropic, 2022</div>
+        <div class="entry-desc">Holds up better than most 2022 alignment papers. The two-phase setup feels obvious in retrospect, which is usually a sign the paper got something right.</div>
+      </a>
+      <a class="entry">
+        <div class="entry-meta"><span class="entry-tag">Review</span><span>January 2026</span></div>
+        <div class="entry-title">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</div>
+        <div class="paper-authors">Rafailov et al. — Stanford, 2023</div>
+        <div class="entry-desc">The derivation is elegant. The reproducibility, less so. Some notes on what I had to do to get DPO to actually work on a real dataset.</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="page-about" class="page hidden">
+    <div class="page-header">
+      <h2><span class="serif">About.</span></h2>
+    </div>
+    <div class="about">
+      <p class="lead">I'm a senior machine learning engineer working on knowledge systems and language models. I'm interested in evaluation, grounding, and the unglamorous work of making models behave reliably in production.</p>
+      <p>Most of my career has lived at the messy edges where research meets production — entity resolution, fact extraction, and turning research papers into systems that people actually use. Lately I've been working on LLM-based knowledge pipelines and post-training projects.</p>
+      <p>This site is a place to think out loud. The paper reviews are mostly for me, but I publish them in case they're useful to someone else. The essays are slower and rarer.</p>
+
+      <div class="contact">
+        <div class="contact-row"><span class="contact-label">Email</span><a href="mailto:hello@example.com">hello@example.com</a></div>
+        <div class="contact-row"><span class="contact-label">GitHub</span><a href="#">github.com/sshank</a></div>
+        <div class="contact-row"><span class="contact-label">Scholar</span><a href="#">Google Scholar</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Suprita Shankar
+</footer>
+
+<script>
+const pages = ['home', 'writing', 'papers', 'about'];
+
+function navigate(page) {
+  pages.forEach(p => {
+    document.getElementById('page-' + p).classList.toggle('hidden', p !== page);
+  });
+
+  const visible = document.getElementById('page-' + page);
+  visible.style.animation = 'none';
+  visible.offsetHeight;
+  visible.style.animation = '';
+
+  document.querySelectorAll('.nav-links button').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === page);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.querySelectorAll('[data-page]').forEach(el => {
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    navigate(el.dataset.page);
+  });
+});
+
+navigate('home');
+</script>
+
+</body>
+</html>
