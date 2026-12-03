@@ -343,6 +343,13 @@ main {
 
 .article li { margin-bottom: 10px; padding-left: 4px; }
 
+.article .inline-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.article .inline-link:hover { text-decoration: underline; }
+
 .article blockquote {
   margin: 40px 0 0;
   padding-left: 22px;
@@ -424,15 +431,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="section-link" data-page="writing">View all  →</button>
       </div>
       <div class="entries">
+        <a class="entry" data-page="deepwork">
+          <div class="entry-meta"><span class="entry-tag">Essay</span><span>December 2026</span></div>
+          <div class="entry-title">What I learned about deep work</div>
+          <div class="entry-desc">Schedule it, protect it and measure it. Then step away and let it settle.</div>
+        </a>
         <a class="entry" data-page="evals">
           <div class="entry-meta"><span class="entry-tag">Essay</span><span>March 2026</span></div>
           <div class="entry-title">Why evaluation is the bottleneck for production LLMs</div>
           <div class="entry-desc">Notes on building auto-graders that survive contact with real user data.</div>
-        </a>
-        <a class="entry" data-page="writing">
-          <div class="entry-meta"><span class="entry-tag">Essay</span><span>February 2026</span></div>
-          <div class="entry-title">Knowledge graphs in the age of LLMs</div>
-          <div class="entry-desc">What pre-LLM ontology work still teaches us about grounding language models in facts.</div>
         </a>
       </div>
     </div>
@@ -460,6 +467,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Essays, notes, and half-formed ideas. Updated when something feels worth writing down.</p>
     </div>
     <div class="entries">
+      <a class="entry" data-page="deepwork">
+        <div class="entry-meta"><span class="entry-tag">Essay</span><span>December 2026</span><span>·  2 min read</span></div>
+        <div class="entry-title">What I learned about deep work</div>
+        <div class="entry-desc">Deep work doesn't happen on its own. How I schedule it, protect it from distraction, measure it, and then let it settle.</div>
+      </a>
       <a class="entry" data-page="evals">
         <div class="entry-meta"><span class="entry-tag">Essay</span><span>March 2026</span><span>·  4 min read</span></div>
         <div class="entry-title">Why evaluation is the bottleneck for production LLMs</div>
@@ -481,6 +493,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="entry-desc">A short list of recurring mistakes I make when curating SFT data, written down so I'll stop making them.</div>
       </a>
     </div>
+  </section>
+
+  <!-- ARTICLE: DEEP WORK -->
+  <section id="page-deepwork" class="page hidden">
+    <button class="section-link back-link" data-page="writing">←  All writing</button>
+    <div class="article-header">
+      <div class="entry-meta"><span class="entry-tag">Essay</span><span>December 3, 2026</span><span>·  2 min read</span></div>
+      <h2>What I learned about deep work</h2>
+    </div>
+    <article class="article">
+      <p>Deep work doesn't happen on its own. I have to schedule it. If I wait for a free moment, it rarely comes.</p>
+      <p>Fragmented attention is the enemy, so the first thing I did was install an app that blocks distractions, including email and the web. The internet can't be available all the time.</p>
+      <p>I also try to have fewer goals. The more goals I have, the more diluted each one gets. I'd rather pick the few that are wildly important and focus on them.</p>
+      <p>Then I started tracking a lead measure: hours of deep work. This helped a lot. Once I could see the number, I wanted to beat it. If I did two hours one day, I aimed for two and a half the next. Every week I tried to do better than the last, and I saw the number go up and stay there.</p>
+      <p>Finally, I blended in ideas from <a class="inline-link" href="#" data-page="learning">Learning How to Learn</a>. I take breaks and let my mind wander in diffuse mode, then try to recall what I was working on and think it through. Cal Newport suggests something similar: while running, for example, he holds one problem in mind and works on it.</p>
+      <p><strong>Schedule it, protect it and measure it. Then step away and let it settle.</strong></p>
+    </article>
   </section>
 
   <!-- ARTICLE: EVALS -->
@@ -597,7 +626,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
-const pages = ['home', 'writing', 'evals', 'papers', 'learning', 'about'];
+const pages = ['home', 'writing', 'deepwork', 'evals', 'papers', 'learning', 'about'];
 
 function navigate(page) {
   pages.forEach(p => {
