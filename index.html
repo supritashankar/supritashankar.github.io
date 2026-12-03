@@ -343,6 +343,26 @@ main {
 
 .article li { margin-bottom: 10px; padding-left: 4px; }
 
+.article blockquote {
+  margin: 40px 0 0;
+  padding-left: 22px;
+  border-left: 2px solid var(--border);
+}
+
+.article blockquote p {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.article blockquote cite {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
 footer {
   border-top: 1px solid var(--border-light);
   padding: 32px 22px;
@@ -384,7 +404,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="brand" data-page="home">Suprita Shankar</button>
     <div class="nav-links">
       <button data-page="writing">Writing</button>
-      <button data-page="papers">Papers</button>
+      <button data-page="papers">Papers, Books and Articles</button>
       <button data-page="about">About</button>
     </div>
   </div>
@@ -419,15 +439,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="section">
       <div class="section-header">
-        <span class="section-title">Recent Papers</span>
+        <span class="section-title">Papers, Books and Articles</span>
         <button class="section-link" data-page="papers">View all  →</button>
       </div>
       <div class="entries">
-        <a class="entry" data-page="papers">
-          <div class="entry-meta"><span class="entry-tag">Review</span><span>April 2026</span></div>
-          <div class="entry-title">Scaling Test-Time Compute Optimally</div>
-          <div class="paper-authors">Snell et al. — DeepMind, 2024</div>
-          <div class="entry-desc">A clean argument that small models thinking longer can beat large models thinking once.</div>
+        <a class="entry" data-page="learning">
+          <div class="entry-meta"><span class="entry-tag">Review</span><span>December 2026</span></div>
+          <div class="entry-title">Learning How to Learn</div>
+          <div class="paper-authors">Barbara Oakley &amp; Terrence Sejnowski</div>
+          <div class="entry-desc">Focus, retrieve, rest: why the minutes after you study matter as much as the study itself.</div>
         </a>
       </div>
     </div>
@@ -515,35 +535,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- PAPERS -->
   <section id="page-papers" class="page hidden">
     <div class="page-header">
-      <h2>Paper <span class="serif">reviews.</span></h2>
-      <p>Recent papers I've read closely, with notes on what worked, what didn't, and what surprised me.</p>
+      <h2>Papers, books <span class="serif">and articles.</span></h2>
+      <p>Things I've read closely, with notes on what worked, what didn't, and what stuck with me.</p>
     </div>
     <div class="entries">
-      <a class="entry">
-        <div class="entry-meta"><span class="entry-tag">Review</span><span>April 2026</span></div>
-        <div class="entry-title">Scaling Test-Time Compute Optimally Can Be More Effective Than Scaling Parameters</div>
-        <div class="paper-authors">Snell, Lee, Xu, Kumar — DeepMind, 2024</div>
-        <div class="entry-desc">A clean empirical argument that for a fixed FLOPs budget, smaller models thinking longer often beat larger models thinking once. The compute-optimal framing is genuinely useful.</div>
-      </a>
-      <a class="entry">
-        <div class="entry-meta"><span class="entry-tag">Review</span><span>March 2026</span></div>
-        <div class="entry-title">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</div>
-        <div class="paper-authors">DeepSeek-AI, 2025</div>
-        <div class="entry-desc">Notable not for the result but for what it admits about scaling RL post-training. The cold-start data discussion is the most useful section.</div>
-      </a>
-      <a class="entry">
-        <div class="entry-meta"><span class="entry-tag">Review</span><span>February 2026</span></div>
-        <div class="entry-title">Constitutional AI: Harmlessness from AI Feedback</div>
-        <div class="paper-authors">Bai et al. — Anthropic, 2022</div>
-        <div class="entry-desc">Holds up better than most 2022 alignment papers. The two-phase setup feels obvious in retrospect, which is usually a sign the paper got something right.</div>
-      </a>
-      <a class="entry">
-        <div class="entry-meta"><span class="entry-tag">Review</span><span>January 2026</span></div>
-        <div class="entry-title">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</div>
-        <div class="paper-authors">Rafailov et al. — Stanford, 2023</div>
-        <div class="entry-desc">The derivation is elegant. The reproducibility, less so. Some notes on what I had to do to get DPO to actually work on a real dataset.</div>
+      <a class="entry" data-page="learning">
+        <div class="entry-meta"><span class="entry-tag">Review</span><span>December 2026</span><span>·  1 min read</span></div>
+        <div class="entry-title">Learning How to Learn</div>
+        <div class="paper-authors">Barbara Oakley &amp; Terrence Sejnowski</div>
+        <div class="entry-desc">Focus, retrieve, rest: why the minutes after you study matter as much as the study itself.</div>
       </a>
     </div>
+  </section>
+
+  <!-- REVIEW: LEARNING HOW TO LEARN -->
+  <section id="page-learning" class="page hidden">
+    <button class="section-link back-link" data-page="papers">←  All reviews</button>
+    <div class="article-header">
+      <div class="entry-meta"><span class="entry-tag">Review</span><span>December 2026</span><span>·  1 min read</span></div>
+      <h2>Learning How to Learn</h2>
+      <div class="paper-authors" style="margin-top: 12px;">Barbara Oakley &amp; Terrence Sejnowski</div>
+    </div>
+    <article class="article">
+      <p>The main lesson: what you do right after studying matters as much as the studying itself.</p>
+      <p>Work in Pomodoros, short blocks of focused time. When one ends, the most important step comes next. <strong>Spend 2–3 minutes retrieving what you just studied.</strong> Then take 2–3 minutes of restful wakefulness. Leave your phone alone and do something undemanding, like making a cup of coffee or tea.</p>
+      <p><strong>Focus → Retrieve → Rest.</strong></p>
+      <p>The Pomodoro technique is also the easiest way to tackle procrastination.</p>
+      <p>A few other ideas stayed with me:</p>
+      <ul>
+        <li><strong>Learn by doing.</strong> Practice teaches more than passive reading.</li>
+        <li><strong>Your environment matters.</strong> Being in a creative environment helps you be more creative. If you don't have an enriched environment, exercise also helps.</li>
+      </ul>
+      <blockquote>
+        <p>"Whether you think you can or you think you can't, you're right."</p>
+        <cite>— Henry Ford</cite>
+      </blockquote>
+    </article>
   </section>
 
   <!-- ABOUT -->
@@ -554,7 +581,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="about">
       <p class="lead">I'm a senior machine learning engineer working on knowledge systems and language models. I'm interested in evaluation, grounding, and the unglamorous work of making models behave reliably in production.</p>
       <p>Most of my career has lived at the messy edges where research meets production — entity resolution, fact extraction, and turning research papers into systems that people actually use. Lately I've been working on LLM-based knowledge pipelines and post-training projects.</p>
-      <p>This site is a place to think out loud. The paper reviews are mostly for me, but I publish them in case they're useful to someone else. The essays are slower and rarer.</p>
+      <p>This site is a place to think out loud. The reviews are mostly for me, but I publish them in case they're useful to someone else. The essays are slower and rarer.</p>
 
       <div class="contact">
         <div class="contact-row"><span class="contact-label">Email</span><a href="mailto:suprita.shankar@gmail.com">suprita.shankar@gmail.com</a></div>
@@ -570,7 +597,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
-const pages = ['home', 'writing', 'evals', 'papers', 'about'];
+const pages = ['home', 'writing', 'evals', 'papers', 'learning', 'about'];
 
 function navigate(page) {
   pages.forEach(p => {
