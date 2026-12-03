@@ -290,6 +290,43 @@ main {
 
 .contact a:hover { color: var(--accent); }
 
+/* Article */
+.back-link { margin-bottom: 40px; display: inline-block; }
+
+.article-header { margin-bottom: 48px; }
+.article-header .entry-meta { margin-bottom: 16px; }
+.article-header h2 {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.article p,
+.article li {
+  font-size: 18px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+}
+
+.article p { margin-bottom: 22px; }
+
+.article h3 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 52px 0 18px;
+}
+
+.article ol,
+.article ul {
+  padding-left: 24px;
+  margin-bottom: 22px;
+}
+
+.article li { margin-bottom: 10px; padding-left: 4px; }
+
 footer {
   border-top: 1px solid var(--border-light);
   padding: 32px 22px;
@@ -312,6 +349,9 @@ footer {
   .about .lead { font-size: 19px; }
   .about p { font-size: 16px; }
   .entry-title { font-size: 17px; }
+  .article-header h2 { font-size: 30px; }
+  .article p, .article li { font-size: 16px; }
+  .article h3 { font-size: 20px; }
 }
 
 .hidden { display: none; }
@@ -344,7 +384,7 @@ footer {
         <button class="section-link" data-page="writing">View all  →</button>
       </div>
       <div class="entries">
-        <a class="entry" data-page="writing">
+        <a class="entry" data-page="evals">
           <div class="entry-meta"><span class="entry-tag">Essay</span><span>March 2026</span></div>
           <div class="entry-title">Why evaluation is the bottleneck for production LLMs</div>
           <div class="entry-desc">Notes on building auto-graders that survive contact with real user data.</div>
@@ -380,8 +420,8 @@ footer {
       <p>Essays, notes, and half-formed ideas. Updated when something feels worth writing down.</p>
     </div>
     <div class="entries">
-      <a class="entry">
-        <div class="entry-meta"><span class="entry-tag">Essay</span><span>March 2026</span><span>·  12 min read</span></div>
+      <a class="entry" data-page="evals">
+        <div class="entry-meta"><span class="entry-tag">Essay</span><span>March 2026</span><span>·  4 min read</span></div>
         <div class="entry-title">Why evaluation is the bottleneck for production LLMs</div>
         <div class="entry-desc">After a year of shipping LLM features, I've come to think evaluation is the single most underrated lever in production. Here's what I've learned about building graders that don't quietly lie to you.</div>
       </a>
@@ -401,6 +441,55 @@ footer {
         <div class="entry-desc">A short list of recurring mistakes I make when curating SFT data, written down so I'll stop making them.</div>
       </a>
     </div>
+  </section>
+
+  <!-- ARTICLE: EVALS -->
+  <section id="page-evals" class="page hidden">
+    <button class="section-link back-link" data-page="writing">←  All writing</button>
+    <div class="article-header">
+      <div class="entry-meta"><span class="entry-tag">Essay</span><span>March 2026</span><span>·  4 min read</span></div>
+      <h2>Why evaluation is the bottleneck for production LLMs</h2>
+    </div>
+    <article class="article">
+      <p>I've spent a year shipping LLM features. My main lesson is that evaluation matters far more than people think. It is often what slows you down.</p>
+      <p>You can change a prompt or a model in minutes. Finding out whether the change made things better takes much longer.</p>
+      <p>You can use an LLM as a grader to speed this up. But when a grader is wrong, you get no error message. You still get a score, and it is easy to believe it. Here is how I try to build graders I can trust.</p>
+
+      <h3>Use more than one kind of model, and let them vote</h3>
+      <p>Every model has its own habits. One might favor long answers, for example. If you ask the same model twice, you will likely get the same habits twice.</p>
+      <p>So I ask models from different families, usually starting with three. Each one grades without seeing what the others said. For pass or fail, I go with the majority. For scores from 1 to 5, I take the middle score. If the scores are far apart, a person should look.</p>
+      <p>Voting is not perfect. All the models can make the same mistake. You only catch that by comparing their grades with grades from people.</p>
+
+      <h3>Tell the grader how to think, not just what to score</h3>
+      <p>If you only say "rate this summary from 1 to 5", the model can pick a number without checking anything. Ask it to do the checking first.</p>
+      <ol>
+        <li><strong>Read the original first.</strong> Write down its main points before reading the summary.</li>
+        <li><strong>Check each claim.</strong> Find where the original says it. If it doesn't, mark it.</li>
+        <li><strong>Judge one quality at a time.</strong> Good writing should not raise the score for accuracy.</li>
+        <li><strong>Show examples of each score.</strong> Say what a 1 looks like, what a 3 looks like and what a 5 looks like.</li>
+        <li><strong>Explain first, then score.</strong> This way the score follows from the reasons.</li>
+      </ol>
+
+      <h3>Example: a grader for summaries</h3>
+      <p>Say you have a model that writes summaries. There is no single correct summary, so you can't just compare its output with an answer key. Two summaries can use very different words and both be good. A summary can also read well and still make things up. You need a grader that can judge what "good" means here.</p>
+      <p>This is how I would build it:</p>
+      <ul>
+        <li><strong>Decide what good means.</strong> Check whether the original text supports each claim (groundedness), whether the claims are true (factuality), whether the main points are there (coverage), whether it flows (coherence) and whether it is short enough (succinctness).</li>
+        <li><strong>Score each one separately.</strong> Use the same 1 to 5 scale for all of them, with an example of what different scores look like.</li>
+        <li><strong>Make it check before it scores.</strong> It should list the main points, check each claim against the original, and then explain its score.</li>
+        <li><strong>Be strict where it matters.</strong> A made-up or false claim should fail the summary, however well it reads.</li>
+      </ul>
+
+      <h3>Test the grader too</h3>
+      <p>A detailed prompt can still give wrong grades. Check it before you rely on it.</p>
+      <ul>
+        <li><strong>Compare it with people.</strong> See how often they agree on each quality.</li>
+        <li><strong>Add mistakes on purpose.</strong> See how many the grader catches.</li>
+        <li><strong>Make a good summary longer with filler.</strong> The score should not go up.</li>
+        <li><strong>Test again after changes to the models or the instructions.</strong></li>
+      </ul>
+      <p>Once you can trust your grader, you can make changes quickly and know whether they helped. That is why I would work on evaluation first.</p>
+    </article>
   </section>
 
   <!-- PAPERS -->
@@ -461,7 +550,7 @@ footer {
 </footer>
 
 <script>
-const pages = ['home', 'writing', 'papers', 'about'];
+const pages = ['home', 'writing', 'evals', 'papers', 'about'];
 
 function navigate(page) {
   pages.forEach(p => {
